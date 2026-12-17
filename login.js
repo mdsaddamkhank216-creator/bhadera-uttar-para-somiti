@@ -2,11 +2,11 @@ import { auth, db } from "./firebase.js";
 import {
   signInWithEmailAndPassword,
   signOut
-} from "https://gstatic.com";
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import {
   doc,
   getDoc
-} from "https://gstatic.com";
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const form = document.getElementById("loginForm");
 const message = document.getElementById("message");
@@ -23,7 +23,7 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
-  const internalEmail = `${phone}@https://bhadera-somiti.com`;
+  const internalEmail = phone + "@https://bhadera-somiti.com";
 
   loginButton.disabled = true;
   message.textContent = "লগইন হচ্ছে, অপেক্ষা করুন...";
