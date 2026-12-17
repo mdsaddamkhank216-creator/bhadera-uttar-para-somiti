@@ -1,15 +1,12 @@
-
 import { auth, db } from "./firebase.js";
-
 import {
   signInWithEmailAndPassword,
   signOut
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-
+} from "https://gstatic.com";
 import {
   doc,
   getDoc
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+} from "https://gstatic.com";
 
 const form = document.getElementById("loginForm");
 const message = document.getElementById("message");
@@ -26,8 +23,7 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
-  const internalEmail =
-    `${phone}@members.bhadera-somiti.com`;
+  const internalEmail = `${phone}@https://bhadera-somiti.com`;
 
   loginButton.disabled = true;
   message.textContent = "লগইন হচ্ছে, অপেক্ষা করুন...";
@@ -39,21 +35,25 @@ form.addEventListener("submit", async (event) => {
       password
     );
 
-    const memberRef = doc(
-      db,
-      "members",
-      result.user.uid
-    );
+    const uid = result.user.uid;
 
+    // প্রথমে চেক করবে ইউজার অ্যাডমিন কি না
+    const adminRef = doc(db, "admins", uid);
+    const adminSnap = await getDoc(adminRef);
+
+    if (adminSnap.exists() && adminSnap.data().active === true) {
+      message.textContent = "অ্যাডমিন লগইন সফল হয়েছে!";
+      window.location.href = "admin.html";
+      return;
+    }
+
+    // অ্যাডমিন না হলে সাধারণ সদস্য হিসেবে চেক করবে
+    const memberRef = doc(db, "members", uid);
     const memberSnap = await getDoc(memberRef);
 
     if (!memberSnap.exists()) {
       await signOut(auth);
-
-      message.textContent =
-        "আপনার সদস্যের তথ্য পাওয়া যায়নি। অ্যাডমিনের সঙ্গে যোগাযোগ করুন।";
-
-      loginButton.disabled = false;
+      message.textContent = "আপনার সদস্যের তথ্য পাওয়া যায়নি। অ্যাডমিনের সঙ্গে যোগাযোগ করুন।";
       return;
     }
 
@@ -61,16 +61,11 @@ form.addEventListener("submit", async (event) => {
 
     if (memberData.status !== "approved") {
       await signOut(auth);
-
-      message.textContent =
-        "আপনার নিবন্ধন এখনো অনুমোদিত হয়নি। অ্যাডমিনের অনুমোদনের জন্য অপেক্ষা করুন।";
-
-      loginButton.disabled = false;
+      message.textContent = "আপনার নিবন্ধন এখনো অনুমোদিত হয়নি। অ্যাডমিনের অনুমোদনের জন্য অপেক্ষা করুন।";
       return;
     }
 
     message.textContent = "লগইন সফল হয়েছে!";
-
     window.location.href = "dashboard.html";
 
   } catch (error) {
@@ -81,16 +76,12 @@ form.addEventListener("submit", async (event) => {
       error.code === "auth/user-not-found" ||
       error.code === "auth/wrong-password"
     ) {
-      message.textContent =
-        "মোবাইল নম্বর অথবা পাসওয়ার্ড সঠিক নয়।";
+      message.textContent = "মোবাইল নম্বর অথবা পাসওয়ার্ড সঠিক নয়।";
     } else if (error.code === "auth/too-many-requests") {
-      message.textContent =
-        "অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।";
+      message.textContent = "অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।";
     } else {
-      message.textContent =
-        "লগইন করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।";
+      message.textContent = "লগইন করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।";
     }
-
   } finally {
     loginButton.disabled = false;
   }
