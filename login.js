@@ -23,7 +23,7 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
-  const internalEmail = phone + "@https://bhadera-somiti.com";
+  const internalEmail = phone + "@members.bhadera-somiti.com";
 
   loginButton.disabled = true;
   message.textContent = "লগইন হচ্ছে, অপেক্ষা করুন...";
