@@ -175,14 +175,14 @@ import {
     getDocs,
     updateDoc,
     deleteDoc
-} from "https://gstatic.com";
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const loadingBox = document.getElementById("loadingBox");
 const adminPanel = document.getElementById("adminPanel");
 const pendingList = document.getElementById("pendingList");
 const approvedList = document.getElementById("approvedList");
 
-// আপনার admin.js এর ফাংশন দিয়ে অ্যাডমিন যাচাই
+// admin.js এর ফাংশন দিয়ে অ্যাডমিন যাচাই
 checkAdminAccess(
     (user) => {
         loadingBox.style.display = "none";
@@ -283,4 +283,4 @@ document.getElementById("logoutBtn").addEventListener("click", adminLogout);
 </script>
 
 </body>
-      </html>
+</html>
