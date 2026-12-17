@@ -1,154 +1,321 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সদস্য ড্যাশবোর্ড | ভাদেরা উত্তর পাড়া সমিতি</title>
 
-  <title>সদস্য ড্যাশবোর্ড | ভাদেরা উত্তর পাড়া সমিতি</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    margin: 0;
+    padding: 15px;
+    color: #1e293b;
+}
+.container {
+    max-width: 800px;
+    margin: 15px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000015;
+}
+h2 {
+    text-align: center;
+    color: #075e46;
+    margin: 0 0 5px 0;
+}
+#message {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+.profile-box {
+    background: #f0fdf4;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #bbf7d0;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+.profile-box p { margin: 4px 0; }
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f1f5f9;
-      margin: 0;
-      padding: 20px;
-    }
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.stat-card {
+    background: #075e46;
+    color: white;
+    padding: 14px;
+    border-radius: 10px;
+    text-align: center;
+}
+.stat-card.profit { background: #0369a1; }
+.stat-card.due { background: #b45309; }
+.stat-card.fund { background: #334155; }
+.stat-card small { display: block; opacity: 0.9; font-size: 12px; }
+.stat-card strong { display: block; font-size: 19px; margin-top: 5px; }
 
-    .container {
-      max-width: 600px;
-      margin: 30px auto;
-      background: white;
-      padding: 25px;
-      border-radius: 12px;
-      box-shadow: 0 3px 12px #00000015;
-    }
+.tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+.tab-btn {
+    flex: 1;
+    min-width: 105px;
+    padding: 10px 6px;
+    border: none;
+    border-radius: 8px;
+    background: #e2e8f0;
+    color: #1e293b;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 12px;
+}
+.tab-btn.active {
+    background: #075e46;
+    color: white;
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; }
 
-    h2 {
-      text-align: center;
-      color: #166534;
-    }
+.table-wrap { overflow-x: auto; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+th, td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+th { background: #f8fafc; color: #075e46; }
+.income-text { color: #16a34a; font-weight: bold; }
+.expense-text { color: #dc2626; font-weight: bold; }
 
-    .info {
-      background: #f0fdf4;
-      padding: 15px;
-      border-radius: 8px;
-      margin-top: 20px;
-    }
+.summary-bar {
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    border: 1px solid #e2e8f0;
+}
 
-    button {
-      width: 100%;
-      padding: 12px;
-      margin-top: 20px;
-      border: none;
-      border-radius: 6px;
-      background: #dc2626;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    #message {
-      text-align: center;
-      color: #166534;
-    }
-  </style>
+.logout-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 8px;
+    background: #dc2626;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+</style>
 </head>
-
 <body>
 
-  <div class="container">
+<div class="container">
     <h2>ভাদেরা উত্তর পাড়া সমিতি</h2>
+    <p id="message">তথ্য লোড হচ্ছে, অপেক্ষা করুন...</p>
 
-    <p id="message">আপনার তথ্য যাচাই করা হচ্ছে...</p>
-
-    <div class="info">
-      <p>
-        <strong>সদস্যের নাম:</strong>
-        <span id="memberName">—</span>
-      </p>
-
-      <p>
-        <strong>মোবাইল নম্বর:</strong>
-        <span id="memberPhone">—</span>
-      </p>
-
-      <p>
-        <strong>সদস্যের অবস্থা:</strong>
-        <span id="memberStatus">—</span>
-      </p>
+    <div class="profile-box">
+        <p><strong>সদস্যের নাম:</strong> <span id="memberName">—</span> | <strong>মোবাইল:</strong> <span id="memberPhone">—</span></p>
+        <p><strong>সদস্যপদ:</strong> <span style="color:#16a34a; font-weight:bold;">অনুমোদিত সদস্য</span> (তথ্য শুধুমাত্র অ্যাডমিন সংশোধনযোগ্য)</p>
     </div>
 
-    <button id="logoutButton">লগআউট</button>
-  </div>
+    <!-- আর্থিক সারসংক্ষেপ কার্ড -->
+    <div class="grid-cards">
+        <div class="stat-card">
+            <small>আপনার মোট সঞ্চয়</small>
+            <strong id="mySavings">0 ৳</strong>
+        </div>
+        <div class="stat-card profit">
+            <small>আপনার অর্জিত লাভ (আনুপাতিক)</small>
+            <strong id="myProfit">0 ৳</strong>
+        </div>
+        <div class="stat-card due">
+            <small>আপনার বকেয়া ঋণ</small>
+            <strong id="myLoanDue">0 ৳</strong>
+        </div>
+        <div class="stat-card fund">
+            <small>সমিতির মোট সঞ্চয় তহবিল</small>
+            <strong id="totalClubSavings">0 ৳</strong>
+        </div>
+    </div>
 
-  <script type="module">
-    import { auth, db } from "./firebase.js";
+    <!-- স্বচ্ছতা ট্যাবসমূহ -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('mySavingsTab', this)">💰 আমার সঞ্চয়</button>
+        <button class="tab-btn" onclick="openTab('accountsTab', this)">📊 আয়-ব্যয়</button>
+        <button class="tab-btn" onclick="openTab('loanGivenTab', this)">🏦 ঋণ প্রদান</button>
+        <button class="tab-btn" onclick="openTab('loanRepayTab', this)">💵 ঋণ আদায়</button>
+        <button class="tab-btn" onclick="openTab('fineDonationTab', this)">⚖️ জরিমানা ও অনুদান</button>
+    </div>
 
-    import {
-      onAuthStateChanged,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    <!-- ১. আমার সঞ্চয় তালিকা -->
+    <div id="mySavingsTab" class="tab-content active">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>মাস ও বছর</th>
+                        <th>জমার পরিমাণ</th>
+                        <th>তারিখ</th>
+                    </tr>
+                </thead>
+                <tbody id="mySavingsBody">
+                    <tr><td colspan="3" style="text-align:center;">লোড হচ্ছে...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-    import {
-      doc,
-      getDoc
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    <!-- ২. সমিতির আয়-ব্যয় হিসাব -->
+    <div id="accountsTab" class="tab-content">
+        <div class="summary-bar">
+            <span>মোট আয় (জরিমানা ও অনুদানসহ): <strong id="totalIncomeDisplay" class="income-text">0 ৳</strong></span>
+            <span>মোট ব্যয়: <strong id="totalExpenseDisplay" class="expense-text">0 ৳</strong></span>
+            <span>নিট লাভ: <strong id="netProfitDisplay" style="color:#0369a1;">0 ৳</strong></span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>খাতের বিবরণ</th>
+                        <th>ধরন</th>
+                        <th>পরিমাণ</th>
+                        <th>তারিখ</th>
+                    </tr>
+                </thead>
+                <tbody id="accountsBody">
+                    <tr><td colspan="4" style="text-align:center;">লোড হচ্ছে...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-    const message = document.getElementById("message");
+    <!-- ৩. ঋণ প্রদান তালিকা -->
+    <div id="loanGivenTab" class="tab-content">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>সদস্যের নাম</th>
+                        <th>মূল ঋণ</th>
+                        <th>মুনাফাসহ মোট</th>
+                        <th>বিবরণ ও তারিখ</th>
+                    </tr>
+                </thead>
+                <tbody id="loanGivenBody">
+                    <tr><td colspan="4" style="text-align:center;">লোড হচ্ছে...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-    onAuthStateChanged(auth, async (user) => {
-      if (!user) {
+    <!-- ৪. ঋণ আদায় তালিকা -->
+    <div id="loanRepayTab" class="tab-content">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>সদস্যের নাম</th>
+                        <th>আদায়কৃত টাকা</th>
+                        <th>বিবরণ</th>
+                        <th>তারিখ</th>
+                    </tr>
+                </thead>
+                <tbody id="loanRepayBody">
+                    <tr><td colspan="4" style="text-align:center;">লোড হচ্ছে...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ৫. জরিমানা ও অনুদান তালিকা -->
+    <div id="fineDonationTab" class="tab-content">
+        <div class="summary-bar">
+            <span>মোট জরিমানা আদায়: <strong id="totalFineDisplay" class="income-text">0 ৳</strong></span>
+            <span>মোট অনুদান প্রাপ্তি: <strong id="totalDonationDisplay" class="income-text">0 ৳</strong></span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>নাম</th>
+                        <th>ধরন</th>
+                        <th>পরিমাণ</th>
+                        <th>কারণ ও তারিখ</th>
+                    </tr>
+                </thead>
+                <tbody id="fineDonationBody">
+                    <tr><td colspan="4" style="text-align:center;">লোড হচ্ছে...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <button id="logoutButton" class="logout-btn">লগআউট</button>
+</div>
+
+<script type="module">
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged, signOut } from "https://gstatic.com";
+import { doc, getDoc, collection, getDocs } from "https://gstatic.com";
+
+window.openTab = (tabId, btn) => {
+    document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    btn.classList.add("active");
+};
+
+onAuthStateChanged(auth, async (user) => {
+    if (!user) {
         window.location.href = "login.html";
         return;
-      }
+    }
 
-      try {
-        const memberRef = doc(db, "members", user.uid);
-        const memberSnap = await getDoc(memberRef);
-
-        if (!memberSnap.exists()) {
-          await signOut(auth);
-          window.location.href = "login.html";
-          return;
+    try {
+        const mySnap = await getDoc(doc(db, "members", user.uid));
+        if (!mySnap.exists() || mySnap.data().status !== "approved") {
+            await signOut(auth);
+            window.location.href = "login.html";
+            return;
         }
 
-        const memberData = memberSnap.data();
+        const myData = mySnap.data();
+        const mySavingsAmount = Number(myData.totalSavings || 0);
+        document.getElementById("memberName").textContent = myData.name;
+        document.getElementById("memberPhone").textContent = myData.phone;
+        document.getElementById("mySavings").textContent = `${mySavingsAmount} ৳`;
+        document.getElementById("myLoanDue").textContent = `${myData.loanDue || 0} ৳`;
 
-        if (memberData.status !== "approved") {
-          await signOut(auth);
+        // ১. সমিতির মোট সঞ্চয় ও আমার সঞ্চয় ইতিহাস
+        const savingsSnap = await getDocs(collection(db, "savings"));
+        let totalClubSavings = 0;
+        let mySavingsHTML = "";
 
-          alert("আপনার সদস্যপদ এখনো অনুমোদিত হয়নি।");
+        savingsSnap.forEach(d => {
+            const s = d.data();
+            const amt = Number(s.amount || 0);
+            totalClubSavings += amt;
 
-          window.location.href = "login.html";
-          return;
-        }
-
-        document.getElementById("memberName").textContent =
-          memberData.name || "নাম পাওয়া যায়নি";
-
-        document.getElementById("memberPhone").textContent =
-          memberData.phone || "নম্বর পাওয়া যায়নি";
-
-        document.getElementById("memberStatus").textContent =
-          "অনুমোদিত";
-
-        message.textContent =
-          "স্বাগতম! আপনার সদস্য ড্যাশবোর্ড প্রস্তুত।";
-
-      } catch (error) {
-        console.error(error);
-
-        message.textContent =
-          "তথ্য লোড করা যায়নি। আবার চেষ্টা করুন।";
-      }
-    });
-
-    document.getElementById("logoutButton")
-      .addEventListener("click", async () => {
-        await signOut(auth);
-        window.location.href = "login.html";
-      });
-  </script>
-
-</body>
-</html>
+            if (s.memberId === user.uid) {
