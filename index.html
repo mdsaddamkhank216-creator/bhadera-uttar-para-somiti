@@ -10,7 +10,8 @@
 <meta name="keywords" content="ভাদেরা উত্তর পাড়া সমিতি, ভাদড়া উত্তর পাড়া সমিতি, Bhadera Uttar Para Samiti, ভাদেরা সমিতি, কেন্দুয়া নেত্রকোণা, সঞ্চয় ও ঋণদান সমিতি">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mdsaddamkhank216-creator.github.io/bhadera-uttar-para-somiti/">
-
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#075e46">
 <!-- সোশ্যাল মিডিয়া প্রিভিউ ট্যাগ -->
 <meta property="og:title" content="ভাদেরা উত্তর পাড়া সমিতি | কেন্দুয়া, নেত্রকোণা">
 <meta property="og:description" content="ভাদেরা উত্তর পাড়া সমিতির ডিজিটাল সদস্য ও সঞ্চয় ব্যবস্থাপনা সিস্টেম।">
@@ -138,6 +139,9 @@ footer {
         <div class="buttons">
             <a href="register.html" class="button register">সদস্য নিবন্ধন</a>
             <a href="login.html" class="button login">সদস্য লগইন</a>
+            <button id="installAppBtn" style="display: none; width: 100%; max-width: 300px; margin: 12px auto; padding: 12px; background-color: #075e46; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer;">
+  📲 অ্যাপ ডাউনলোড করুন
+            </button>
         </div>
     </div>
 
@@ -186,6 +190,28 @@ footer {
 <footer>
     © 2026 ভাদেরা উত্তর পাড়া সমিতি (ভাদড়া উত্তর পাড়া সমিতি) | কেন্দুয়া, নেত্রকোণা
 </footer>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+  }
 
+  let deferredPrompt;
+  const installBtn = document.getElementById("installAppBtn");
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = "block";
+  });
+
+  installBtn.addEventListener("click", async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      installBtn.style.display = "none";
+      deferredPrompt = null;
+    }
+  });
+</script>
 </body>
     </html>
