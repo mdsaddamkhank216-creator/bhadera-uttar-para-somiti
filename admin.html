@@ -357,7 +357,7 @@ import {
     deleteDoc,
     increment,
     serverTimestamp
-} from "https://gstatic.com";
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const loadingBox = document.getElementById("loadingBox");
 const statusText = document.getElementById("statusText");
@@ -365,7 +365,6 @@ const adminPanel = document.getElementById("adminPanel");
 const logoutBtn = document.getElementById("logoutBtn");
 
 let allMembers = [];
-
 // অ্যাডমিন যাচাই
 checkAdminAccess(
     async (user) => {
